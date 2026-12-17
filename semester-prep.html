@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semester Exam Preparation | THIRAN</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<div class="app">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main">
+        <header class="topbar">
+            <div class="topbar-heading">
+                <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu">☰</button>
+                <div><div class="page-title">Semester exam preparation</div><div class="page-sub" id="welcome"></div></div>
+            </div>
+        </header>
+        <main class="container module-page">
+            <div id="alert" class="alert" hidden></div>
+            <section class="module-page-hero">
+                <div class="module-hero-top"><span class="module-number">MODULE 14</span><span class="module-status module-status-live">Interactive</span></div>
+                <h1>Prepare with a clear plan</h1>
+                <p>Track each subject's units, organize previous-year papers, spot repeated topics, and plan revision before exam day.</p>
+            </section>
+            <p class="planner-note">The planner currently distributes unfinished units across the days before an exam and saves the schedule. It is timetable-based, not AI-powered yet.</p>
+
+            <section class="stats semester-overview" aria-label="Semester preparation summary">
+                <article class="stat-card"><span class="label">Subjects</span><span class="value" id="subjectCount">0</span><span class="hint">being tracked</span></article>
+                <article class="stat-card"><span class="label">Units complete</span><span class="value" id="completedUnits">0/0</span><span class="hint">across your subjects</span></article>
+                <article class="stat-card"><span class="label">Next exam</span><span class="value stat-date" id="nextExamCountdown">--</span><span class="hint" id="nextExamName">add an exam date</span></article>
+            </section>
+
+            <section class="semester-tools-grid">
+                <article class="card">
+                    <h2>Add a subject</h2>
+                    <p class="section-hint">Create a subject first, then add units and its exam date.</p>
+                    <form id="subjectForm" class="form" novalidate>
+                        <label>Subject name
+                            <input type="text" name="name" maxlength="120" placeholder="Database Management Systems" required>
+                        </label>
+                        <label>Subject code
+                            <input type="text" name="code" maxlength="30" placeholder="DBMS" required>
+                        </label>
+                        <button class="btn primary" type="submit">Add subject</button>
+                    </form>
+                </article>
+                <article class="card repeated-topics-card">
+                    <h2>Repeated important topics</h2>
+                    <p class="section-hint">Topics listed in multiple paper records are highlighted here.</p>
+                    <div id="repeatedTopics" class="repeated-topic-list"><p class="empty-state">Add papers with their topics to see suggestions.</p></div>
+                </article>
+            </section>
+
+            <section class="card semester-subjects-section">
+                <div class="section-heading">
+                    <div><h2>Subjects &amp; syllabus progress</h2><p class="section-hint">Mark units complete as you finish them. Your progress is saved to your account.</p></div>
+                </div>
+                <div id="subjectList" class="semester-subject-list"><p class="empty-state">Loading your subjects...</p></div>
+            </section>
+
+            <section class="card semester-papers-section">
+                <div class="section-heading">
+                    <div><h2>Previous-year question papers</h2><p class="section-hint">Save a web link to a paper and list its topics for repeated-topic suggestions.</p></div>
+                </div>
+                <form id="paperForm" class="form-grid semester-paper-form" novalidate>
+                    <label>Subject
+                        <select id="paperSubject" name="subjectId" required><option value="">Select a subject</option></select>
+                    </label>
+                    <label>Paper title
+                        <input type="text" name="title" maxlength="160" placeholder="Semester exam paper" required>
+                    </label>
+                    <label>Year
+                        <input type="number" name="year" min="1900" max="2100" required>
+                    </label>
+                    <label>Paper link (PDF or webpage)
+                        <input type="url" name="url" maxlength="2048" placeholder="https://..." required>
+                    </label>
+                    <label class="span-2">Topics in this paper <span class="hint">(comma separated)</span>
+                        <input type="text" name="topics" placeholder="Normalization, Transactions, Indexing" required>
+                    </label>
+                    <div class="span-2 form-actions"><button class="btn primary" type="submit">Save paper</button></div>
+                </form>
+                <div id="paperList" class="paper-list"><p class="empty-state">No papers saved yet.</p></div>
+            </section>
+        </main>
+    </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/semester-prep.js"></script>
+</body>
+</html>

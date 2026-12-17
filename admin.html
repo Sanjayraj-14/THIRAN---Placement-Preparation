@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Officer Panel | Placement Prep</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">Placement Prep <span class="badge muted">Admin</span></div>
+    <nav class="admin-module-nav" aria-label="Placement officer modules">
+        <a href="admin.html">Overview</a><a href="#companies">Companies &amp; kits</a>
+        <a href="#drives">Drives</a><a href="#questions">Question bank</a><a href="#resources">Resources</a>
+    </nav>
+    <nav class="topbar-actions">
+        <span id="welcome" class="welcome"></span>
+        <button id="logoutBtn" class="btn ghost" type="button">Sign out</button>
+    </nav>
+</header>
+
+<main class="container">
+    <div id="alert" class="alert" hidden></div>
+
+    <section class="stats">
+        <article class="stat-card">
+            <span class="label">Students</span>
+            <span class="value" id="totalStudents">--</span>
+        </article>
+        <article class="stat-card">
+            <span class="label">Average readiness</span>
+            <span class="value" id="avgReadiness">--</span>
+            <span class="hint">out of 100</span>
+        </article>
+        <article class="stat-card">
+            <span class="label">Companies</span>
+            <span class="value" id="companyCount">--</span>
+        </article>
+    </section>
+
+    <section class="grid-2">
+        <article class="card">
+            <h2>Readiness distribution</h2>
+            <div class="chart-box"><canvas id="distributionChart" aria-label="Readiness distribution"></canvas></div>
+        </article>
+
+        <article class="card">
+            <h2 id="formTitle">Add company</h2>
+            <form id="companyForm" class="form-grid" novalidate>
+                <input type="hidden" name="id">
+                <label class="span-2">Company name
+                    <input type="text" name="name" required maxlength="120">
+                </label>
+                <label class="span-2">Description
+                    <textarea name="description" rows="2" maxlength="1000"></textarea>
+                </label>
+                <label>Minimum CGPA
+                    <input type="number" name="minCgpa" step="0.01" min="0" max="10" required>
+                </label>
+                <label>Max backlogs
+                    <input type="number" name="maxBacklogs" min="0" max="50" required>
+                </label>
+                <label>Package (LPA)
+                    <input type="number" name="packageLpa" step="0.1" min="0" required>
+                </label>
+                <label class="span-2">Allowed branches <span class="hint">(comma separated, empty = all)</span>
+                    <input type="text" name="allowedBranches" placeholder="CSE, IT, ECE">
+                </label>
+                <label class="span-2">Required skills <span class="hint">(comma separated)</span>
+                    <input type="text" name="requiredSkills" placeholder="Java, SQL">
+                </label>
+                <label class="span-2">Exam pattern
+                    <textarea name="examPattern" rows="2" maxlength="1500" placeholder="Online test: aptitude, coding and technical MCQs"></textarea>
+                </label>
+                <label class="span-2">Interview rounds <span class="hint">(comma separated)</span>
+                    <input type="text" name="interviewRounds" maxlength="1600" placeholder="Online assessment, Technical interview, HR">
+                </label>
+                <label class="span-2">Past question types <span class="hint">(comma separated)</span>
+                    <input type="text" name="questionTypes" maxlength="1600" placeholder="Arrays, SQL joins, probability">
+                </label>
+                <label class="span-2">Salary information
+                    <input type="text" name="salaryDetails" maxlength="500" placeholder="8.5 LPA; performance bonus">
+                </label>
+                <div class="span-2 form-actions">
+                    <button class="btn ghost" type="button" id="cancelEdit" hidden>Cancel</button>
+                    <button class="btn primary" type="submit" id="saveCompany">Add company</button>
+                </div>
+            </form>
+        </article>
+    </section>
+
+    <section id="companies" class="card">
+        <h2>Companies</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Min CGPA</th>
+                    <th>Max backlogs</th>
+                    <th>Branches</th>
+                    <th>Skills</th>
+                    <th>Package</th>
+                    <th>Prep kit</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody id="companyBody">
+                <tr><td colspan="8" class="empty">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="drives" class="card admin-workspace-section">
+        <h2>Placement drives &amp; deadlines</h2>
+        <form id="driveForm" class="form-grid" novalidate>
+            <input type="hidden" name="id">
+            <label>Company<input name="companyName" maxlength="120" required></label>
+            <label>Role title<input name="roleTitle" maxlength="120" required></label>
+            <label>Drive date<input name="driveDate" type="date" required></label>
+            <label>Registration deadline<input name="registrationDeadline" type="date" required></label>
+            <label class="span-2">Details<textarea name="details" rows="2" maxlength="1500"></textarea></label>
+            <label class="span-2">Registration URL<input name="registrationUrl" type="url" maxlength="2048" placeholder="https://..."></label>
+            <div class="span-2 form-actions"><button id="cancelDriveEdit" class="btn ghost" type="button" hidden>Cancel</button><button id="saveDrive" class="btn primary" type="submit">Add drive</button></div>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Company / role</th><th>Drive date</th><th>Deadline</th><th></th></tr></thead><tbody id="driveBody"><tr><td colspan="4" class="empty">Loading...</td></tr></tbody></table></div>
+    </section>
+
+    <section id="questions" class="card admin-workspace-section">
+        <h2>Practice question bank</h2>
+        <form id="questionForm" class="form-grid" novalidate>
+            <input type="hidden" name="id">
+            <label>Category<select name="category"><option>APTITUDE</option><option>LOGICAL</option><option>VERBAL</option></select></label>
+            <label>Difficulty<select name="difficulty"><option>EASY</option><option>MEDIUM</option><option>HARD</option></select></label>
+            <label class="span-2">Question<textarea name="prompt" rows="2" maxlength="1200" required></textarea></label>
+            <label class="span-2">Answer options <span class="hint">(one per line)</span><textarea name="options" rows="4" maxlength="1900" required></textarea></label>
+            <label>Correct option number <span class="hint">(starts at 0)</span><input name="correctOption" type="number" min="0" max="5" required></label>
+            <label>Explanation<input name="explanation" maxlength="1000"></label>
+            <div class="span-2 form-actions"><button id="cancelQuestionEdit" class="btn ghost" type="button" hidden>Cancel</button><button id="saveQuestion" class="btn primary" type="submit">Add question</button></div>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Category</th><th>Question</th><th>Choices</th><th></th></tr></thead><tbody id="questionBody"><tr><td colspan="4" class="empty">Loading...</td></tr></tbody></table></div>
+    </section>
+
+    <section id="resources" class="card admin-workspace-section">
+        <h2>Placement resource library</h2>
+        <form id="resourceForm" class="form-grid" novalidate>
+            <input type="hidden" name="id">
+            <label>Title<input name="title" maxlength="160" required></label>
+            <label>Category<input name="category" maxlength="40" placeholder="Aptitude, DSA, syllabus" required></label>
+            <label class="span-2">Resource URL<input name="url" type="url" maxlength="2048" placeholder="https://..." required></label>
+            <label class="span-2">Description<textarea name="description" rows="2" maxlength="1000"></textarea></label>
+            <label class="span-2">Tags <span class="hint">(comma separated)</span><input name="tags" maxlength="900" placeholder="placement, arrays, interview"></label>
+            <div class="span-2 form-actions"><button id="cancelResourceEdit" class="btn ghost" type="button" hidden>Cancel</button><button id="saveResource" class="btn primary" type="submit">Add resource</button></div>
+        </form>
+        <div id="resourceAdminList" class="placement-list"><p class="empty-state">Loading...</p></div>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

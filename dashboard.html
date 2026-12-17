@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | THIRAN</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<div class="app">
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <div class="main">
+        <header class="topbar">
+            <div class="topbar-heading">
+                <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu">☰</button>
+                <div>
+                    <div class="page-title">Student dashboard</div>
+                    <div class="page-sub" id="welcome"></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <div id="alert" class="alert" hidden></div>
+
+            <section class="stats" aria-label="Placement summary">
+                <article class="stat-card">
+                    <span class="label">Readiness score</span>
+                    <span class="value" id="scoreValue">--</span>
+                    <span class="hint">out of 100</span>
+                </article>
+                <article class="stat-card">
+                    <span class="label">Eligible companies</span>
+                    <span class="value" id="eligibleCount">--</span>
+                    <span class="hint">meet every criterion</span>
+                </article>
+                <article class="stat-card">
+                    <span class="label">Almost eligible</span>
+                    <span class="value" id="almostCount">--</span>
+                    <span class="hint">one gap to close</span>
+                </article>
+            </section>
+
+            <section id="readiness" class="grid-2 dashboard-section" aria-label="Readiness charts">
+                <article class="card">
+                    <h2>Readiness progress</h2>
+                    <div class="chart-box"><canvas id="historyChart" aria-label="Readiness history"></canvas></div>
+                </article>
+                <article class="card">
+                    <h2>Score breakdown</h2>
+                    <div class="chart-box"><canvas id="breakdownChart" aria-label="Score breakdown"></canvas></div>
+                </article>
+            </section>
+
+            <section class="grid-2 dashboard-section" aria-label="Placement profile and eligibility">
+                <article class="card" id="profile">
+                    <h2>Academic and skill profile</h2>
+                    <form id="profileForm" class="form-grid" novalidate>
+                        <label>CGPA (0-10)
+                            <input type="number" name="cgpa" step="0.01" min="0" max="10" required>
+                        </label>
+                        <label>Branch
+                            <input type="text" name="branch" maxlength="80" required>
+                        </label>
+                        <label>Active backlogs
+                            <input type="number" name="backlogs" min="0" max="50" required>
+                        </label>
+                        <label class="span-2">Skills <span class="hint">(comma separated)</span>
+                            <input type="text" name="skills" placeholder="Java, SQL, Data Structures">
+                        </label>
+                        <label>Aptitude (0-100)
+                            <input type="number" name="aptitudeScore" min="0" max="100">
+                        </label>
+                        <label>Coding (0-100)
+                            <input type="number" name="codingScore" min="0" max="100">
+                        </label>
+                        <label>Communication (0-100)
+                            <input type="number" name="communicationScore" min="0" max="100">
+                        </label>
+                        <label>Resume (0-100)
+                            <input type="number" name="resumeScore" min="0" max="100">
+                        </label>
+                        <label>Projects (0-100)
+                            <input type="number" name="projectScore" min="0" max="100">
+                        </label>
+                        <div class="span-2 form-actions">
+                            <button class="btn primary" type="submit">Save profile</button>
+                        </div>
+                    </form>
+                </article>
+
+                <article class="card" id="eligibility">
+                    <h2>Company eligibility</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Package</th>
+                                <th>Status</th>
+                                <th>Gaps to close</th>
+                            </tr>
+                            </thead>
+                            <tbody id="eligibilityBody">
+                            <tr><td colspan="4" class="empty">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <section id="placement-support" class="roadmap-banner dashboard-section" aria-labelledby="placementHeading">
+                <div>
+                    <span class="eyebrow">YOUR CAMPUS PLACEMENT TOOLKIT</span>
+                    <h2 id="placementHeading">Placement preparation</h2>
+                    <p>Practice, build a roadmap, review company kits and track placement drives from one workspace.</p>
+                </div>
+                <span class="roadmap-count">7 student modules</span>
+            </section>
+
+            <section class="module-launcher-grid" aria-label="Placement preparation modules">
+                <a class="module-launcher" href="prep-kits.html"><span class="module-number">MODULE 5</span><span class="module-status module-status-live">Interactive</span><h3>Company prep kits</h3><p>Hiring patterns, interview rounds, question types and salary details.</p><span class="module-launcher-arrow" aria-hidden="true">→</span></a>
+                <a class="module-launcher" href="resume-tools.html"><span class="module-number">MODULE 6</span><span class="module-status module-status-live">Local tools</span><h3>Resume analyzer &amp; builder</h3><p>PDF/DOCX section checks and a template-based resume draft.</p><span class="module-launcher-arrow" aria-hidden="true">→</span></a>
+                <a class="module-launcher" href="aptitude-coding.html"><span class="module-number">MODULE 7</span><span class="module-status module-status-live">Interactive</span><h3>Aptitude &amp; coding practice</h3><p>Timed quizzes, scoring, private code drafts and attempt history.</p><span class="module-launcher-arrow" aria-hidden="true">→</span></a>
+                <a class="module-launcher" href="mock-interview.html"><span class="module-number">MODULE 8</span><span class="module-status module-status-live">Local practice</span><h3>Mock interview</h3><p>HR and technical questions with saved practice-rubric feedback.</p><span class="module-launcher-arrow" aria-hidden="true">→</span></a>
+                <a class="module-launcher" href="roadmap.html"><span class="module-number">MODULE 9</span><span class="module-status module-status-live">Interactive</span><h3>Personalized roadmap</h3><p>Weekly preparation plan based on your target role and weak areas.</p><span class="module-launcher-arrow" aria-hidden="true">→</span></a>
+                <a class="module-launcher" href="drive-calendar.html"><span class="module-number">MODULE 11</span><span class="module-status module-status-live">Interactive</span><h3>Drive calendar &amp; reminders</h3><p>Upcoming drives, deadlines and in-app reminders.</p><span class="module-launcher-arrow" aria-hidden="true">→</span></a>
+                <a class="module-launcher" href="resource-library.html"><span class="module-number">MODULE 13</span><span class="module-status module-status-live">Interactive</span><h3>Resource library</h3><p>Placement-relevant question papers, notes and syllabus links.</p><span class="module-launcher-arrow" aria-hidden="true">→</span></a>
+            </section>
+
+            <section id="academic-support" class="roadmap-banner dashboard-section" aria-labelledby="academicHeading">
+                <div>
+                    <span class="eyebrow">YOUR LEARNING, ONE PLACE</span>
+                    <h2 id="academicHeading">Academic support roadmap</h2>
+                    <p>Open a dedicated page for each academic tool. Semester preparation is interactive; the remaining modules are previews.</p>
+                </div>
+                <span class="roadmap-count">7 modules</span>
+            </section>
+
+            <section class="module-launcher-grid" aria-label="Academic support modules">
+                <a class="module-launcher" href="semester-prep.html">
+                    <span class="module-number">MODULE 14</span><span class="module-status module-status-live">Interactive</span>
+                    <h3>Semester exam preparation</h3><p>Syllabus tracking, past papers, exam countdowns, and revision planning.</p><span class="module-launcher-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="module-launcher" href="cie-tracking.html">
+                    <span class="module-number">MODULE 15</span><span class="module-status">Planned</span>
+                    <h3>CIE management &amp; tracking</h3><p>Internal marks, attendance, target marks, and weak-subject flags.</p><span class="module-launcher-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="module-launcher" href="study-assistant.html">
+                    <span class="module-number">MODULE 16</span><span class="module-status">Planned</span>
+                    <h3>AI study assistant</h3><p>Study material summaries, flashcards, quizzes, and subject Q&amp;A.</p><span class="module-launcher-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="module-launcher" href="mock-tests.html">
+                    <span class="module-number">MODULE 17</span><span class="module-status">Planned</span>
+                    <h3>Subject mock tests</h3><p>Unit-wise and full-subject practice with scores and weak-topic reports.</p><span class="module-launcher-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="module-launcher" href="academic-analytics.html">
+                    <span class="module-number">MODULE 18</span><span class="module-status">Planned</span>
+                    <h3>Academic performance analytics</h3><p>CGPA/SGPA, subject results, attendance, and CGPA prediction.</p><span class="module-launcher-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="module-launcher" href="faculty-panel.html">
+                    <span class="module-number">MODULE 19</span><span class="module-status">Planned</span>
+                    <h3>Faculty CIE panel</h3><p>Schedules, marks, assignments, and class progress for faculty.</p><span class="module-launcher-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="module-launcher" href="academic-alerts.html">
+                    <span class="module-number">MODULE 20</span><span class="module-status">Planned</span>
+                    <h3>Academic alerts &amp; reminders</h3><p>Exam dates, assignment deadlines, attendance, and marks reminders.</p><span class="module-launcher-arrow" aria-hidden="true">→</span>
+                </a>
+            </section>
+
+            <section class="placement-link-note">
+                <span class="placement-link-icon" aria-hidden="true">↗</span>
+                <div><strong>Academics connect to placements</strong><p>Academic CGPA is planned to feed the eligibility checker. Core subjects such as DBMS, OS, CN, and OOPs can support interview preparation too.</p></div>
+                <a href="#eligibility">View eligibility</a>
+            </section>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

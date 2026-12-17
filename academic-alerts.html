@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Alerts | THIRAN</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body data-module="academic-alerts">
+<div class="app">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main">
+        <header class="topbar"><div class="topbar-heading"><button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu">☰</button><div><div class="page-title" id="moduleTopTitle">Academic support</div><div class="page-sub" id="welcome"></div></div></div></header>
+        <main class="container module-page" id="modulePage">
+            <div id="alert" class="alert" hidden></div>
+            <section class="module-page-hero"><div class="module-hero-top"><span id="moduleNumber" class="module-number"></span><span class="module-status">Planned</span></div><h1 id="moduleTitle"></h1><p id="moduleSummary"></p></section>
+            <section class="module-page-grid">
+                <article class="card"><h2>What this module will include</h2><ul id="moduleFeatures" class="module-feature-list"></ul></article>
+                <article class="card module-availability"><span class="module-status">Coming soon</span><h2>Feature preview</h2><p>This dedicated page outlines the planned experience. Module actions and data storage are not available yet.</p><a class="btn ghost" href="dashboard.html#academic-support">Back to academic modules</a></article>
+            </section>
+            <aside class="placement-link-note"><span class="placement-link-icon" aria-hidden="true">↗</span><div><strong>Connected learning</strong><p id="moduleConnection"></p></div></aside>
+        </main>
+    </div>
+</div>
+<script src="js/common.js"></script><script src="js/layout.js"></script><script src="js/module-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Roadmap | THIRAN</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="placement-module" data-placement-module="roadmap">
+<div class="app">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main">
+        <header class="topbar"><div class="topbar-heading"><button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu">☰</button><div><div class="page-title" id="pageTitle"></div><div class="page-sub" id="welcome"></div></div></div></header>
+        <main class="container module-page">
+            <div id="alert" class="alert" hidden></div>
+            <section class="module-page-hero"><div class="module-hero-top"><span class="module-number">MODULE 9</span><span class="module-status module-status-live">Interactive</span></div><h1>Your placement roadmap</h1><p>Set a target role, timeline and weak areas to create a saved week-by-week plan.</p></section>
+            <p class="planner-note">This plan is generated from your inputs and practice-test results. It is not AI-generated.</p>
+            <section class="card"><form id="roadmapForm" class="form-grid" novalidate><label>Target role<input name="targetRole" maxlength="120" placeholder="Backend developer" required></label><label>Timeline (weeks)<input name="weeks" type="number" min="1" max="52" value="8" required></label><label class="span-2">Weak areas <span class="hint">(comma separated)</span><input name="weakAreas" maxlength="1000" placeholder="Data structures, communication"></label><div class="span-2 form-actions"><button class="btn primary" type="submit">Generate and save roadmap</button></div></form></section>
+            <section class="card"><h2>Weekly roadmap</h2><div id="roadmapPlan" class="placement-list"><p class="empty-state">Create a roadmap to get started.</p></div></section>
+        </main>
+    </div>
+</div>
+<script src="js/common.js"></script><script src="js/layout.js"></script><script src="js/placement-module.js"></script>
+</body>
+</html>

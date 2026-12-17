@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Drive Calendar | THIRAN</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="placement-module" data-placement-module="drives">
+<div class="app">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main">
+        <header class="topbar"><div class="topbar-heading"><button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu">☰</button><div><div class="page-title" id="pageTitle"></div><div class="page-sub" id="welcome"></div></div></div></header>
+        <main class="container module-page">
+            <div id="alert" class="alert" hidden></div>
+            <section class="module-page-hero"><div class="module-hero-top"><span class="module-number">MODULE 11</span><span class="module-status module-status-live">Interactive</span></div><h1>Placement drive calendar</h1><p>See upcoming campus drives, application deadlines and in-app reminders published by your placement officer.</p></section>
+            <p class="planner-note">Email delivery is off until SMTP is configured. In-app deadline reminders are available here.</p>
+            <section class="card"><h2>Registration reminders</h2><div id="driveAlerts" class="placement-list"><p class="empty-state">Loading reminders...</p></div></section>
+            <section class="card"><h2>Upcoming drives</h2><div id="driveList" class="placement-list"><p class="empty-state">Loading drives...</p></div></section>
+        </main>
+    </div>
+</div>
+<script src="js/common.js"></script><script src="js/layout.js"></script><script src="js/placement-module.js"></script>
+</body>
+</html>

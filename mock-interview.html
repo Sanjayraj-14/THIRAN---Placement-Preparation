@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Interview | THIRAN</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="placement-module" data-placement-module="interview">
+<div class="app">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main">
+        <header class="topbar"><div class="topbar-heading"><button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu">☰</button><div><div class="page-title" id="pageTitle"></div><div class="page-sub" id="welcome"></div></div></div></header>
+        <main class="container module-page">
+            <div id="alert" class="alert" hidden></div>
+            <section class="module-page-hero"><div class="module-hero-top"><span class="module-number">MODULE 8</span><span class="module-status module-status-live">Local practice</span></div><h1>Mock interview</h1><p>Practice HR and technical questions, answer by text, and receive a saved feedback rubric.</p></section>
+            <p class="planner-note">Speech recognition uses your browser if available. Current scores are a local rubric, not AI evaluation; your answers are not sent externally.</p>
+            <section class="card"><form id="interviewForm" class="form"><label>Round<select id="interviewRound" name="roundType"><option value="HR">HR</option><option value="TECHNICAL">Technical</option></select></label><label>Question<select id="interviewQuestion" name="questionId"></select></label><p id="interviewPrompt" class="section-hint"></p><div class="form-actions"><button id="voiceInput" class="btn ghost" type="button">Use voice input</button></div><label>Your answer<textarea name="answer" rows="8" maxlength="12000" required></textarea></label><button class="btn primary" type="submit">Save answer &amp; get practice feedback</button></form><div id="interviewResult" class="placement-list"></div></section>
+            <section class="card"><h2>Recent answers</h2><div id="interviewHistory" class="placement-list"><p class="empty-state">Loading...</p></div></section>
+        </main>
+    </div>
+</div>
+<script src="js/common.js"></script><script src="js/layout.js"></script><script src="js/placement-module.js"></script>
+</body>
+</html>

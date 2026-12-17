@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Tools | THIRAN</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="placement-module" data-placement-module="resume">
+<div class="app">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main">
+        <header class="topbar"><div class="topbar-heading"><button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu">☰</button><div><div class="page-title" id="pageTitle"></div><div class="page-sub" id="welcome"></div></div></div></header>
+        <main class="container module-page">
+            <div id="alert" class="alert" hidden></div>
+            <section class="module-page-hero"><div class="module-hero-top"><span class="module-number">MODULE 6</span><span class="module-status module-status-live">Local tools</span></div><h1>Resume analyzer &amp; builder</h1><p>Upload a PDF/DOCX for private, local section checks or create a clean resume draft from the template.</p></section>
+            <p class="planner-note">Resume text stays in this app's database. The score is a basic section-completeness check, not an AI ATS score; no resume is sent to an external service.</p>
+            <section class="semester-tools-grid">
+                <article class="card"><h2>Analyze a resume</h2><form id="resumeUploadForm" class="form"><label>Resume file (PDF or DOCX)<input type="file" name="file" accept=".pdf,.docx" required></label><button class="btn primary" type="submit">Run local resume check</button></form></article>
+                <article class="card"><h2>Resume builder</h2><form id="resumeBuilderForm" class="form">
+                    <label>Full name<input name="fullName" maxlength="120" required></label><label>Email<input name="email" type="email" maxlength="160" required></label><label>Headline<input name="headline" maxlength="300" placeholder="Computer science student"></label>
+                    <label>Education<textarea name="education" rows="2" maxlength="3000"></textarea></label><label>Skills<textarea name="skills" rows="2" maxlength="5000"></textarea></label><label>Experience<textarea name="experience" rows="3" maxlength="10000"></textarea></label><label>Projects<textarea name="projects" rows="3" maxlength="10000"></textarea></label>
+                    <button class="btn primary" type="submit">Build and check draft</button>
+                </form></article>
+            </section>
+            <section class="card"><h2>Latest result</h2><div id="resumeResult" class="empty-state">Upload a resume or create a draft to see feedback.</div></section>
+            <section class="card"><h2>Recent resume checks</h2><div id="resumeHistory" class="placement-list"><p class="empty-state">Loading...</p></div></section>
+        </main>
+    </div>
+</div>
+<script src="js/common.js"></script><script src="js/layout.js"></script><script src="js/placement-module.js"></script>
+</body>
+</html>

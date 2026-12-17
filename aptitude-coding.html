@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude &amp; Coding Practice | THIRAN</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="placement-module" data-placement-module="practice">
+<div class="app">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main">
+        <header class="topbar"><div class="topbar-heading"><button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu">☰</button><div><div class="page-title" id="pageTitle"></div><div class="page-sub" id="welcome"></div></div></div></header>
+        <main class="container module-page">
+            <div id="alert" class="alert" hidden></div>
+            <section class="module-page-hero"><div class="module-hero-top"><span class="module-number">MODULE 7</span><span class="module-status module-status-live">Interactive</span></div><h1>Aptitude &amp; coding practice</h1><p>Take timed quant, logical and verbal quizzes with instant scoring. Keep code solutions as private drafts.</p></section>
+            <section class="card"><div class="section-heading"><div><h2>Timed practice test</h2><p class="section-hint">The timer starts when you begin. Results are saved and can update your roadmap.</p></div><strong id="testTimer" class="countdown-chip">05:00</strong></div>
+                <div class="form-actions"><label>Practice category<select id="practiceCategory"><option value="APTITUDE">Quantitative aptitude</option><option value="LOGICAL">Logical reasoning</option><option value="VERBAL">Verbal ability</option></select></label><button id="startTest" class="btn primary" type="button">Start test</button></div>
+                <form id="practiceForm" class="form" hidden><div id="questionList" class="placement-list"></div><div class="form-actions"><button class="btn primary" type="submit">Submit test</button></div></form><div id="practiceResult" class="placement-list"></div>
+            </section>
+            <section class="semester-tools-grid">
+                <article class="card"><h2>Private code challenge draft</h2><p class="section-hint">Save your solution in your account. Code execution is disabled because Judge0 is not configured; source code is not sent to a third party.</p><form id="codeDraftForm" class="form"><label>Challenge title<input name="title" maxlength="120" placeholder="Two-sum" required></label><label>Your solution<textarea name="sourceCode" rows="10" maxlength="20000" placeholder="Write your code here..." required></textarea></label><button class="btn primary" type="submit">Save code draft</button></form></article>
+                <article class="card"><h2>Saved code drafts</h2><div id="codeDraftList" class="placement-list"><p class="empty-state">Loading...</p></div></article>
+            </section>
+            <section class="card"><h2>Recent test attempts</h2><div id="practiceHistory" class="placement-list"><p class="empty-state">Loading...</p></div></section>
+        </main>
+    </div>
+</div>
+<script src="js/common.js"></script><script src="js/layout.js"></script><script src="js/placement-module.js"></script>
+</body>
+</html>

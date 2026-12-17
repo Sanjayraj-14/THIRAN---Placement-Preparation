@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Preparation Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-body">
+<main class="auth-card">
+    <h1>Placement Prep Portal</h1>
+    <p class="subtitle">Track your readiness, check company eligibility, and prepare for campus drives.</p>
+
+    <div class="tabs" role="tablist">
+        <button id="tabLogin" class="tab active" type="button" role="tab">Sign in</button>
+        <button id="tabRegister" class="tab" type="button" role="tab">Create account</button>
+    </div>
+
+    <div id="alert" class="alert" hidden></div>
+
+    <form id="loginForm" class="form" novalidate>
+        <label>Email
+            <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label>Password
+            <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button class="btn primary block" type="submit">Sign in</button>
+    </form>
+
+    <form id="registerForm" class="form" hidden novalidate>
+        <label>Full name
+            <input type="text" name="fullName" required maxlength="120" autocomplete="name">
+        </label>
+        <label>Email
+            <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label>Password <span class="hint">(minimum 8 characters)</span>
+            <input type="password" name="password" required minlength="8" autocomplete="new-password">
+        </label>
+        <button class="btn primary block" type="submit">Create student account</button>
+    </form>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
